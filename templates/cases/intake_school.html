@@ -1,18 +1,30 @@
-{% extends 'base.html' %}
+{% extends 'cases/intake_base.html' %}
 {% block title %}Report a concern{% endblock %}
-{% block content %}
-<h1>Report a concern</h1>
-<p class="lede">You don't need an account and we won't ask your name. Pick your school first.</p>
+{% block step %}1{% endblock %}
+{% block step_label %}Part 1 of 3: pick your school{% endblock %}
+{% block hero %}
+<h1 class="intake-title">Tell an adult you trust.</h1>
+<p class="intake-lede">No account and no name. Pick your school, then write what happened.</p>
+<ul class="intake-facts">
+  <li>Write in Bisaya, Tagalog or English.</li>
+  <li>Only the adult you pick and the school head read it.</li>
+  <li>Nothing is sent until you press Send report.</li>
+</ul>
 {% include 'cases/_danger_notice.html' %}
-
-<section class="panel" style="max-width: 40rem" aria-labelledby="schools-title">
-  <h2 id="schools-title">Your school</h2>
+{% endblock %}
+{% block content %}
+<section aria-labelledby="schools-title">
+  <h2 id="schools-title">Pick your school</h2>
   {% if schools %}
-  <ul class="pick-list">
+  <ul class="school-list">
     {% for school in schools %}
-      <li><a class="btn btn-quiet w-100 text-start" href="{% url 'cases:intake_form' school.pk %}">{{ school.name }}</a></li>
+    <li><a href="{% url 'cases:intake_form' school.pk %}">
+      <span>{{ school.name }}</span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a></li>
     {% endfor %}
   </ul>
+  <p class="empty-note mt-3">Don't see your school? It isn't taking reports online yet. Please talk to a teacher or guidance counselor you trust.</p>
   {% else %}
   <p class="empty-note">No school is taking reports online yet. Please talk to a teacher or guidance counselor you trust.</p>
   {% endif %}

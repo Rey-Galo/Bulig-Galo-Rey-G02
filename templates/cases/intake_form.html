@@ -1,18 +1,70 @@
-{% extends 'base.html' %}
+{% extends 'cases/intake_base.html' %}
 {% block title %}Report a concern{% endblock %}
+{% block step %}2{% endblock %}
+{% block step_label %}Part 2 of 3: write your report{% endblock %}
+{% block back %}
+<a class="intake-back" href="{% url 'cases:intake_school' %}" aria-label="Back to schools">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+{% endblock %}
+{% block hero %}
+<h1 class="intake-title intake-title-sm"><label for="{{ form.original_text.id_for_label }}">What happened?</label></h1>
+<p class="intake-lede">For {{ school.name }} · <a class="intake-change" href="{% url 'cases:intake_school' %}">change</a></p>
+{% endblock %}
 {% block content %}
-<h1>Report to {{ school.name }}</h1>
-<p class="lede">Write in Bisaya, Tagalog or English. Only the adult you choose and the school head will read this.</p>
-{% include 'cases/_danger_notice.html' %}
+<form method="post" novalidate class="intake-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  {% for field in form.hidden_fields %}{{ field }}{% endfor %}
 
-<section class="panel" style="max-width: 40rem">
-  <form method="post" novalidate>
-    {% csrf_token %}
-    {{ form }}
-    <div class="d-flex gap-2">
-      <button class="btn btn-primary" type="submit" data-busy-label="Sending…">Send report</button>
-      <a class="btn btn-quiet" href="{% url 'cases:intake_school' %}">Change school</a>
+  {% with field=form.original_text %}
+  <div class="intake-text">
+    {{ field }}
+    {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endif %}
+    <div class="form-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>
+  </div>
+  {% endwith %}
+
+  {% with field=form.recipient %}
+  <fieldset class="intake-group" aria-describedby="{{ field.auto_id }}_helptext{% if field.errors %} {{ field.auto_id }}_error{% endif %}">
+    <legend>{{ field.label }}</legend>
+    <p class="form-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>
+    <div class="pick-cards">
+      {% for radio in field %}
+      {% with member=radio.data.value.instance %}
+      <label class="pick-card" for="{{ radio.id_for_label }}">{{ radio.tag }}<span><b>{{ member.account.display_name }}</b><small>{{ member.get_role_display }}</small></span></label>
+      {% endwith %}
+      {% endfor %}
     </div>
-  </form>
-</section>
+    {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endif %}
+  </fieldset>
+  {% endwith %}
+
+  {% with field=form.language_code %}
+  <fieldset class="intake-group"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+    <legend>{{ field.label }}</legend>
+    <div class="seg">
+      {% for radio in field %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+    </div>
+    {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endif %}
+  </fieldset>
+  {% endwith %}
+
+  {% with field=form.category %}
+  <fieldset class="intake-group"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+    <legend>What is it about? <span class="legend-note">(optional)</span></legend>
+    <div class="chips">
+      {% for radio in field %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+    </div>
+    {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endif %}
+  </fieldset>
+  {% endwith %}
+
+  {% include 'cases/_danger_notice.html' %}
+
+  <div class="send-bar">
+    <p id="intake-count" aria-live="polite">At least 20 characters.</p>
+    <button class="btn btn-send" type="submit" data-busy-label="Sending…">Send report</button>
+  </div>
+</form>
 {% endblock %}

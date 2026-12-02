@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="intake {% block intake_class %}{% endblock %}">
+  <header class="intake-hero">
+    <div class="intake-wrap">
+      <div class="intake-top">
+        {% block back %}{% endblock %}
+        <a class="wordmark" href="{% url 'cases:intake_school' %}">Bulig</a>
+        <a class="btn btn-onchalk intake-leave" href="https://www.google.com/" data-leave-fast>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Leave fast
+        </a>
+      </div>
+      <div class="intake-progress" data-step="{% block step %}1{% endblock %}" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="visually-hidden">{% block step_label %}{% endblock %}</p>
+      {% block hero %}{% endblock %}
+    </div>
+  </header>
+  <main class="intake-body">
+    <div class="intake-wrap">
+      {% include 'partials/messages.html' %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

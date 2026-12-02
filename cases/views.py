@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from accounts.models import StaffAccount
@@ -23,6 +24,7 @@ def intake_school(request: HttpRequest) -> HttpResponse:
     return render(request, 'cases/intake_school.html', {'schools': schools})
 
 
+@never_cache  # Back after Leave fast must not show a cached report on a shared phone
 def intake_form(request: HttpRequest, school_id) -> HttpResponse:
     school = get_object_or_404(services.schools_accepting_reports(), pk=school_id)
     form = IntakeForm(request.POST or None, school=school)
