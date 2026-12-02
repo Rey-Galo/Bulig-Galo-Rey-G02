@@ -83,6 +83,75 @@ class IntakeTests(CaseTestBase):
         self.assertEqual(self.client.get(reverse('cases:intake_form', args=[empty.pk])).status_code, 404)
 
 
+class MobileIntakeTests(CaseTestBase):
+    def form_page(self):
+        return self.client.get(reverse('cases:intake_form', args=[self.school.pk]))
+
+    def test_choices_render_as_radios(self):
+        html = self.form_page().content.decode()
+        for name in ('recipient', 'language_code', 'category'):
+            self.assertIn(f'type="radio" name="{name}"', html)
+        self.assertNotIn('form-select', html)
+
+    def test_language_defaults_to_bisaya_and_topic_to_not_sure(self):
+        form = self.form_page().context['form']
+        self.assertEqual(form['language_code'].value(), 'ceb')
+        self.assertEqual(form['category'].value(), '')
+
+    def test_not_sure_topic_still_saves_as_no_category(self):
+        self.intake(category='')
+        self.assertIsNone(Report.objects.get().category)
+
+    def test_school_page_has_call_and_leave_fast_links(self):
+        response = self.client.get(reverse('cases:intake_school'))
+        self.assertContains(response, 'href="tel:911"')
+        self.assertContains(response, 'data-leave-fast')
+        self.assertContains(response, 'Tell an adult you trust.')
+        self.assertContains(response, self.school.name)
+
+    def test_invalid_submit_shows_banner_in_new_shell(self):
+        response, _ = self.intake(original_text='short')
+        self.assertContains(response, 'Please fix the errors below.')
+        self.assertContains(response, 'data-leave-fast')
+
+    def test_form_page_layout_hooks(self):
+        html = self.form_page().content.decode()
+        self.assertIn('<label for="id_original_text">What happened?</label>', html)
+        self.assertIn('data-count-min="20"', html)
+        self.assertIn(self.teacher.account.display_name, html)  # radio card name
+        self.assertIn('Send report', html)
+
+    def test_missing_recipient_shows_error_under_group(self):
+        response, _ = self.intake(recipient='')
+        self.assertContains(response, 'This field is required.')
+
+    def test_failed_submit_keeps_choices_and_text(self):
+        response, _ = self.intake(original_text='short one', language_code='tl', category='THREAT')
+        html = response.content.decode()
+        self.assertIn('short one</textarea>', html)
+        self.assertRegex(html, r'value="tl"[^>]*checked|checked[^>]*value="tl"')
+        self.assertRegex(html, r'value="THREAT"[^>]*checked|checked[^>]*value="THREAT"')
+
+    def test_field_errors_have_the_ids_aria_points_to(self):
+        response, _ = self.intake(original_text='short', recipient='')
+        html = response.content.decode()
+        self.assertIn('id="id_original_text_error"', html)
+        self.assertIn('id="id_recipient_error"', html)
+        self.assertRegex(html, r'<fieldset[^>]*aria-describedby="[^"]*id_recipient_error')
+
+    def test_form_page_is_not_stored_or_autofilled(self):
+        response = self.form_page()
+        self.assertIn('no-store', response['Cache-Control'])
+        self.assertIn('autocomplete="off"', response.content.decode())
+
+    def test_sent_page_is_generic(self):
+        response, _ = self.intake()
+        self.assertContains(response, 'Thank you for speaking up.')
+        self.assertContains(response, 'Your report was sent.')
+        self.assertNotContains(response, self.teacher.account.display_name)
+        self.assertNotContains(response, TEXT)
+
+
 class WorkflowTests(CaseTestBase):
     def test_full_flow_review_acknowledge_refer_close(self):
         case = self.make_case()

@@ -195,6 +195,105 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 /* Access denied */
 .denied { max-width: 36rem; padding: 2.5rem 0; }
 
+/* Intake (public, anonymous): chalk header over paper, one 40rem column at every width */
+.intake { min-height: 100vh; display: flex; flex-direction: column; }
+.intake-wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+.intake-hero { background: var(--chalk); color: var(--chalk-ink); padding: .4rem 0 1.5rem; }
+.intake-top { display: flex; align-items: center; gap: .5rem; min-height: 3.5rem; }
+.intake-top .wordmark { margin-right: auto; }
+.intake-leave { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+.intake-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -.75rem; color: var(--chalk-ink); }
+.intake-back:hover { color: #fff; }
+.intake-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: .25rem; }
+.intake-progress span { height: 4px; border-radius: 2px; background: #3d5d51; }
+/* done = soft chalk ink, current = manila */
+.intake-progress[data-step="2"] span:nth-child(1),
+.intake-progress[data-step="3"] span:nth-child(-n+2) { background: var(--chalk-ink-soft); }
+.intake-progress[data-step="1"] span:nth-child(1),
+.intake-progress[data-step="2"] span:nth-child(2),
+.intake-progress[data-step="3"] span:nth-child(3) { background: var(--manila); }
+.intake-title { color: var(--chalk-ink); font-size: 2.6rem; line-height: 1.04; letter-spacing: -0.03em; margin: 2rem 0 0; }
+.intake-lede { color: var(--chalk-ink-soft); font-size: 1.125rem; margin: .85rem 0 0; }
+.intake-facts { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .6rem; }
+.intake-facts li { position: relative; padding-left: 1.25rem; }
+.intake-facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: .5rem; height: .5rem; background: var(--manila); }
+.intake-danger { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.4rem 0 0; }
+.intake-danger p { margin: 0; flex: 1 1 14rem; font-size: 1rem; line-height: 1.4; }
+.btn-call {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  --bs-btn-bg: var(--danger); --bs-btn-border-color: var(--danger); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #861d18; --bs-btn-hover-border-color: #861d18; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #6f1813; --bs-btn-active-border-color: #6f1813; --bs-btn-focus-shadow-rgb: 163, 38, 31;
+}
+.intake-body { flex-grow: 1; padding: 1.75rem 0 2.5rem; }
+.intake-body h2 { font-size: 1.375rem; }
+.school-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; background: var(--surface-step); border-radius: var(--radius); overflow: hidden; }
+.school-list a {
+  display: flex; align-items: center; gap: .75rem; min-height: 64px; padding: .75rem 1rem;
+  background: var(--surface); color: var(--ink); font-weight: 600; font-size: 1.125rem; line-height: 1.3; text-decoration: none;
+}
+.school-list a span { flex-grow: 1; overflow-wrap: anywhere; }
+.school-list a svg { flex: none; color: var(--chalk); }
+.school-list a:hover { background: var(--paper); }
+.school-list a:focus-visible { outline: 3px solid var(--bs-focus-ring-color); outline-offset: -3px; }
+
+/* Intake sent: the whole page is chalk */
+.intake-done { background: var(--chalk); color: var(--chalk-ink); }
+.intake-done .intake-body { padding-top: 0; }
+.intake-done .intake-danger { margin-top: 0; }
+.intake-check { display: block; color: var(--manila); margin-top: 2.5rem; }
+.intake-check + .intake-title { margin-top: 1.25rem; }
+.intake-again { display: flex; justify-content: center; align-items: center; min-height: 52px; margin-top: 1rem; }
+
+/* Intake form: writing first, then big tap targets for each choice */
+.intake-title-sm { font-size: 2.25rem; margin-top: 1.25rem; }
+.intake-title label { cursor: text; }
+.intake-change { color: var(--chalk-ink); font-weight: 600; display: inline-block; padding: .6rem 0; }
+.intake-change:hover { color: #fff; }
+.intake-form { display: grid; gap: 1.75rem; }
+.intake-text textarea { font-size: 1.1875rem; line-height: 1.5; padding: .85rem; min-height: 12rem; }
+.intake-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.intake-group legend { font-family: "Lexend", system-ui, sans-serif; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; margin-bottom: .6rem; }
+.intake-group > .form-text { margin: -.35rem 0 .6rem; }
+.legend-note { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 400; font-size: 1rem; color: var(--ink-soft); letter-spacing: 0; }
+.form-check-input:checked { background-color: var(--chalk); border-color: var(--chalk); }
+.form-check-input:focus { border-color: var(--chalk); box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
+.pick-cards { display: grid; gap: .5rem; }
+.pick-card { display: flex; align-items: center; gap: .9rem; min-height: 68px; padding: .75rem 1rem; background: var(--surface); border-radius: var(--radius); cursor: pointer; }
+.pick-card:hover { background: #f7f9f7; }
+.pick-card:has(input:checked) { background: #dbe8e0; }
+.pick-card .form-check-input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; }
+.pick-card b { display: block; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.pick-card small { display: block; font-size: .9375rem; color: var(--ink-soft); line-height: 1.3; }
+/* Pills and chips: the radio is invisible but stays focusable; its span shows checked and focus */
+.seg, .chips { display: flex; gap: .5rem; }
+.seg { gap: 2px; padding: 3px; background: var(--surface-step); border-radius: var(--radius); }
+.chips { flex-wrap: wrap; }
+.seg label { flex: 1; }
+.seg label, .chips label { position: relative; }
+.seg input, .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span, .chips span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 3px; font-weight: 600; }
+.seg span { color: var(--ink-soft); }
+.seg input:checked + span { background: var(--surface); color: var(--ink); }
+.chips span { padding: 0 .9rem; background: var(--surface-step); font-size: 1rem; }
+.chips input:checked + span { background: var(--chalk); color: var(--chalk-ink); }
+.seg input:focus-visible + span, .chips input:focus-visible + span { outline: 3px solid rgba(31, 61, 51, .5); outline-offset: 2px; }
+.intake-form .intake-danger { margin: 0; }
+.send-bar {
+  position: sticky; bottom: 0; z-index: 2; margin: 0 -1rem -2.5rem; padding: .75rem 1rem 1.25rem;
+  background: var(--chalk); display: flex; align-items: center; gap: .75rem;
+}
+.send-bar p { margin: 0; flex: 1; color: var(--chalk-ink-soft); font-size: .9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.send-bar p.is-ready { color: var(--chalk-ink); }
+.btn-send {
+  flex: none; min-height: 52px; font-size: 1.125rem;
+  --bs-btn-bg: var(--chalk-ink); --bs-btn-border-color: var(--chalk-ink); --bs-btn-color: var(--chalk);
+  --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; --bs-btn-hover-color: var(--chalk);
+  --bs-btn-active-bg: var(--chalk-ink-soft); --bs-btn-active-border-color: var(--chalk-ink-soft); --bs-btn-active-color: var(--chalk);
+  --bs-btn-disabled-bg: var(--chalk-ink-soft); --bs-btn-disabled-border-color: var(--chalk-ink-soft); --bs-btn-disabled-color: var(--chalk);
+  --bs-btn-focus-shadow-rgb: 226, 182, 80;
+}
+
 /* ---------- Motion: every move reports a state change; all of it is off under reduced motion ---------- */
 
 .btn { transition: background-color .15s ease-out, color .15s ease-out, transform .1s ease-out; }

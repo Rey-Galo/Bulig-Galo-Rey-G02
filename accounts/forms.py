@@ -12,9 +12,9 @@ class BootstrapMixin:
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
-            if isinstance(field.widget, forms.CheckboxInput):
+            if isinstance(field.widget, (forms.CheckboxInput, forms.RadioSelect)):
                 css = 'form-check-input'
-            elif isinstance(field.widget, (forms.Select, forms.RadioSelect)):
+            elif isinstance(field.widget, forms.Select):
                 css = 'form-select'
             else:
                 css = 'form-control'
