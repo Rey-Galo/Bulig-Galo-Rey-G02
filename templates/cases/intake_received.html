@@ -1,8 +1,18 @@
-{% extends 'base.html' %}
+{% extends 'cases/intake_base.html' %}
 {% block title %}Report sent{% endblock %}
+{% block intake_class %}intake-done{% endblock %}
+{% block step %}3{% endblock %}
+{% block step_label %}Part 3 of 3: report sent{% endblock %}
+{% block hero %}
+<svg class="intake-check" aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+<h1 class="intake-title">Thank you for speaking up.</h1>
+<p class="intake-lede">Your report was sent. The adult you chose will read it and decide what to do next.</p>
+<ul class="intake-facts">
+  <li>Only the adult you chose and the school head can see it.</li>
+  <li>Bulig can't reply here. Visit the guidance office if you want to talk.</li>
+</ul>
+{% endblock %}
 {% block content %}
-<h1>Thank you. Your report was sent.</h1>
-<p class="lede">The adult you chose will read it and decide what to do next. You did the right thing by speaking up.</p>
 {% include 'cases/_danger_notice.html' %}
-<a class="btn btn-quiet" href="{% url 'cases:intake_school' %}">Send another report</a>
+<a class="btn btn-onchalk intake-again" href="{% url 'cases:intake_school' %}">Send another report</a>
 {% endblock %}

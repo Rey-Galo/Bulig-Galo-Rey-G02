@@ -17,4 +17,27 @@
       }
     });
   });
+
+  // Live character count for the intake report; without JS the static hint stays.
+  const text = document.querySelector('textarea[data-count-min]');
+  const out = document.getElementById('intake-count');
+  if (text && out) {
+    const min = Number(text.dataset.countMin);
+    const max = Number(text.dataset.countMax);
+    const update = () => {
+      const left = min - text.value.trim().length;
+      out.textContent = left > 0 ? `${left} more to go` : `${text.value.length} / ${max}`;
+      out.classList.toggle('is-ready', left <= 0);
+    };
+    text.addEventListener('input', update);
+    update();
+  }
+
+  // Leave fast: replace this page in history so Back skips it. Earlier Bulig pages stay in history.
+  document.querySelectorAll('[data-leave-fast]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      location.replace(link.href);
+    });
+  });
 })();

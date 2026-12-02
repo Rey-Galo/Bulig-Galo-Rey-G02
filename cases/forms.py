@@ -20,20 +20,31 @@ class IntakeForm(BootstrapMixin, forms.Form):
     intake_request_id = forms.UUIDField(widget=forms.HiddenInput)
     recipient = RecipientChoiceField(
         queryset=SchoolMembership.objects.none(),
+        widget=forms.RadioSelect,
         label='Who should read this?',
         empty_label='Choose a trusted adult',
         help_text='Only this adult and the school head will see your report.',
     )
-    language_code = forms.ChoiceField(label='Language you are writing in', choices=Report.Language.choices)
+    language_code = forms.ChoiceField(
+        label='Language you are writing in',
+        choices=Report.Language.choices,
+        widget=forms.RadioSelect,
+        initial=Report.Language.CEBUANO,  # the old <select> started on Bisaya too
+    )
     category = forms.ChoiceField(
         label='What is it about? (optional)',
-        choices=[('', 'Not sure / skip')] + Report.Category.choices,
+        choices=Report.Category.choices + [('', 'Not sure')],
+        widget=forms.RadioSelect,
+        initial='',
         required=False,
     )
     original_text = forms.CharField(
         label='What happened?',
         strip=False,  # BR-02: keep the student's formatting exactly as written.
-        widget=forms.Textarea(attrs={'rows': 8, 'maxlength': TEXT_MAX}),
+        widget=forms.Textarea(
+            attrs={'rows': 8, 'maxlength': TEXT_MAX, 'data-count-min': TEXT_MIN, 'data-count-max': TEXT_MAX,
+                   'autocomplete': 'off'}  # don't restore a report on a shared phone
+        ),
         help_text=f'Write at least {TEXT_MIN} characters. Do not include your name unless you want to.',
     )
 
