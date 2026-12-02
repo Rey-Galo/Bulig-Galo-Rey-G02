@@ -5,6 +5,22 @@ Bulig is Cebuano for "help".
 
 Built with Django 6.1 and PostgreSQL on Supabase (CSIT327 Information Management 2).
 
+**Live site:** https://bulig.onrender.com (hosted on Render's free plan; the first load after it sleeps can take up to a minute).
+
+## Test accounts (live site)
+
+All test accounts use the password **`BuligDemo2026!`**. These are test-only accounts with no real data.
+
+| Email | Role |
+|---|---|
+| `teacher@bulig.test` | Staff, teacher (receives reports) |
+| `guidance@bulig.test` | Staff, guidance counselor (receives reports) |
+| `head@bulig.test` | Staff, school head of Demo National High School |
+| `division@bulig.test` | Division admin (Demo Cebu Division) |
+| `platform@bulig.test` | Platform admin (also has Django admin access at `/admin/`) |
+
+Students need no account: open https://bulig.onrender.com/report/ to send an anonymous report.
+
 ## Features
 
 ### Standard features (Project Development 1)
@@ -98,6 +114,56 @@ Open http://127.0.0.1:8000/.
 | `platform@bulig.test` | Platform admin (also has Django admin access) |
 
 All of them use the password you passed to `--password`.
+
+## Deployment
+
+The live site runs on [Render](https://render.com) (free web service) with the same Supabase
+PostgreSQL database. It deploys from the `main` branch.
+
+Production settings in `config/settings.py`:
+
+- `DEBUG`, `SECRET_KEY`, the database credentials, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` all come
+  from environment variables. No secret is in the code.
+- When `DEBUG` is off, the site forces HTTPS (`SECURE_SSL_REDIRECT`, secure session and CSRF cookies),
+  and trusts Render's `X-Forwarded-Proto` header.
+- WhiteNoise serves the static files collected into `staticfiles/`.
+- gunicorn is the production server.
+
+Steps followed:
+
+1. Added `whitenoise` and `gunicorn` to `requirements.txt` and the production settings above
+   (branch `deploy/production-settings`, PR #15), then merged `develop` into `main` (PR #16).
+2. On Render: **New → Web Service**, connected the GitHub repository, picked the `main` branch,
+   the Python runtime and the free plan. `.python-version` pins Python 3.14.
+3. Build command:
+
+   ```
+   pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+   ```
+
+4. Start command:
+
+   ```
+   gunicorn config.wsgi:application
+   ```
+
+5. Environment variables set in the Render dashboard (values are not in the repository):
+
+   | Key | Value |
+   |---|---|
+   | `SECRET_KEY` | a long random string |
+   | `DEBUG` | `False` |
+   | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | Supabase session pooler credentials |
+   | `ALLOWED_HOSTS` | `bulig.onrender.com` |
+   | `CSRF_TRUSTED_ORIGINS` | `https://bulig.onrender.com` |
+
+6. Clicked **Deploy web service**. The build ran `migrate`, so every migration is applied to the hosted
+   database. The demo school and test accounts come from `seed_demo`.
+7. Checked the live site in a private window: HTTPS redirect, CSS loads, the custom 404 page shows for a
+   bad URL, every test account logs in, and a student can send an anonymous report that shows up in the
+   teacher's case queue.
+
+Every push to `main` redeploys the site automatically.
 
 ## Tests
 
