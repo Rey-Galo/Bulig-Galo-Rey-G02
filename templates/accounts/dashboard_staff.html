@@ -23,11 +23,20 @@
     <a class="btn btn-primary btn-sm" href="{% url 'cases:case_list' %}">All cases</a>
   </div>
   {% if recent_cases %}
-  <ul class="mb-0">
-    {% for case in recent_cases %}
-      <li><a href="{% url 'cases:case_detail' case.pk %}">{{ case.case_number }}</a> · <span class="status-tag {{ case.status }}">{{ case.get_status_display }}</span> · {{ case.report.school.name }}</li>
-    {% endfor %}
-  </ul>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle table-stack">
+      <thead><tr><th scope="col">Case</th><th scope="col">Status</th><th scope="col">School</th></tr></thead>
+      <tbody>
+        {% for case in recent_cases %}
+          <tr>
+            <td><a class="text-nowrap" href="{% url 'cases:case_detail' case.pk %}">{{ case.case_number }}</a></td>
+            <td data-label="Status"><span class="status-tag {{ case.status }}">{{ case.get_status_display }}</span></td>
+            <td data-label="School">{{ case.report.school.name }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
   {% else %}
   <p class="empty-note">No open cases. New student reports sent to you show up here.</p>
   {% endif %}
@@ -38,11 +47,20 @@
     <h2 id="schools-title">Your schools</h2>
     <a class="btn btn-quiet btn-sm" href="{% url 'schools:membership_list' %}">Manage</a>
   </div>
-  <ul class="mb-0">
-    {% for m in memberships %}
-      <li>{{ m.school.name }} · {{ m.get_role_display }}{% if m.is_trusted_recipient %} · receives reports{% endif %}{% if not m.is_active %} · inactive{% endif %}</li>
-    {% endfor %}
-  </ul>
+  <div class="table-responsive">
+    <table class="table align-middle table-stack">
+      <thead><tr><th scope="col">School</th><th scope="col">Role</th><th scope="col">Receives reports</th></tr></thead>
+      <tbody>
+        {% for m in memberships %}
+          <tr>
+            <td>{{ m.school.name }}</td>
+            <td data-label="Role"><span class="role-tag {{ m.role }}">{{ m.get_role_display }}</span>{% if not m.is_active %} <span class="role-tag">Inactive</span>{% endif %}</td>
+            <td data-label="Receives reports">{{ m.is_trusted_recipient|yesno:"Yes,No" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </section>
 {% endif %}
 {% endblock %}

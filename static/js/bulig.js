@@ -18,6 +18,9 @@
     });
   });
 
+  // After a failed submit the page reloads at the top: take keyboard and screen-reader users to the first error.
+  document.querySelector('[aria-invalid="true"]')?.focus();
+
   // Live character count for the intake report; without JS the static hint stays.
   const text = document.querySelector('textarea[data-count-min]');
   const out = document.getElementById('intake-count');

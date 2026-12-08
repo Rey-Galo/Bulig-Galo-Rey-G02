@@ -2,7 +2,7 @@
 {% block title %}Case {{ case.case_number }}{% endblock %}
 {% block content %}
 <p class="mb-1"><a href="{% url 'cases:case_list' %}">← All cases</a></p>
-<h1>Case {{ case.case_number }}</h1>
+<h1>Case <span class="text-nowrap">{{ case.case_number }}</span></h1>
 <p class="lede">
   <span class="status-tag {{ case.status }}">{{ case.get_status_display }}</span>
   {% if case.confirmed_severity %}<span class="sev-tag {{ case.confirmed_severity }}">{{ case.get_confirmed_severity_display }} severity</span>{% endif %}
