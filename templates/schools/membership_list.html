@@ -10,14 +10,14 @@
     <a class="btn btn-primary btn-sm" href="{% url 'schools:membership_join' %}">Join a school</a>
   </div>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table table-hover align-middle table-stack">
       <thead><tr><th scope="col">School</th><th scope="col">Role</th><th scope="col">Receives reports</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
       <tbody>
         {% for m in memberships %}
           <tr>
             <td>{{ m.school.name }} <span class="text-body-secondary">({{ m.school.school_code }})</span></td>
-            <td><span class="role-tag {{ m.role }}">{{ m.get_role_display }}</span>{% if not m.is_active %} <span class="role-tag">Inactive</span>{% endif %}</td>
-            <td>{{ m.is_trusted_recipient|yesno:"Yes,No" }}</td>
+            <td data-label="Role"><span class="role-tag {{ m.role }}">{{ m.get_role_display }}</span>{% if not m.is_active %} <span class="role-tag">Inactive</span>{% endif %}</td>
+            <td data-label="Receives reports">{{ m.is_trusted_recipient|yesno:"Yes,No" }}</td>
             <td class="text-end text-nowrap">
               {% if m.is_active %}
               <a class="btn btn-quiet btn-sm" href="{% url 'schools:membership_edit' m.pk %}">Edit</a>

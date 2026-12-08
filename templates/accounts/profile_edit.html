@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Edit profile</h1>
 <p class="lede">School heads find you by this email, so keep it current.</p>
-<section class="panel" style="max-width: 32rem">
+<section class="panel panel-narrow">
   <form method="post" novalidate>
     {% csrf_token %}
     {{ form }}

@@ -3,7 +3,7 @@
 {% block content %}
 <h1>{{ title }}</h1>
 <p class="lede">School head roles are assigned by a platform administrator.</p>
-<section class="panel" style="max-width: 32rem">
+<section class="panel panel-narrow">
   <form method="post" novalidate>
     {% csrf_token %}
     {{ form }}

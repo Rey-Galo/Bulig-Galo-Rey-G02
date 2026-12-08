@@ -49,6 +49,11 @@ class RegistrationTests(TestCase):
         self.assertContains(response, 'class="form-control is-invalid"')
         self.assertContains(response, 'invalid-feedback')
 
+    def test_field_error_has_the_id_aria_points_to(self):
+        response = self.post(display_name='')
+        self.assertContains(response, 'aria-describedby="id_display_name_error"')
+        self.assertContains(response, 'id="id_display_name_error"')
+
 
 class LoginAndRoleTests(TestCase):
     def setUp(self):
