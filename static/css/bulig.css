@@ -18,9 +18,15 @@
   --ok-tint: #dff0e5;
   --radius: 4px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+  /* App type scale: five steps (14 / 17 / 20 / 22 / 32px). Auth board and intake keep their own display sizes. */
+  --fs-sm: .875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 2rem;
 
   --bs-body-font-family: "Source Sans 3", system-ui, sans-serif;
-  --bs-body-font-size: 1.0625rem;
+  --bs-body-font-size: var(--fs-base);
   --bs-body-line-height: 1.55;
   --bs-body-bg: var(--paper);
   --bs-body-color: var(--ink);
@@ -46,12 +52,13 @@ h1, h2, h3, .wordmark, .tally-num {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-h1 { font-size: 2rem; font-weight: 600; line-height: 1.15; margin-bottom: .35rem; }
-h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
+h1 { font-size: var(--fs-xl); font-weight: 600; line-height: 1.15; margin-bottom: .35rem; }
+h2 { font-size: var(--fs-md); font-weight: 600; margin-bottom: .75rem; }
+.small, small { font-size: var(--fs-sm); }
 .lede { color: var(--ink-soft); max-width: 62ch; margin-bottom: 2rem; }
 
 /* Buttons: flat, named for the action */
-.btn { --bs-btn-font-weight: 600; --bs-btn-padding-y: .55rem; --bs-btn-padding-x: 1.1rem; transition: background-color .15s ease-out, color .15s ease-out; }
+.btn { --bs-btn-font-weight: 600; --bs-btn-padding-y: .55rem; --bs-btn-padding-x: 1.1rem; --bs-btn-font-size: var(--fs-base); transition: background-color .15s ease-out, color .15s ease-out; }
 .btn-primary {
   --bs-btn-bg: var(--chalk); --bs-btn-border-color: var(--chalk); --bs-btn-color: var(--chalk-ink);
   --bs-btn-hover-bg: var(--chalk-hover); --bs-btn-hover-border-color: var(--chalk-hover); --bs-btn-hover-color: #fff;
@@ -59,6 +66,7 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
   --bs-btn-disabled-bg: var(--chalk); --bs-btn-disabled-border-color: var(--chalk);
   --bs-btn-focus-shadow-rgb: 31, 61, 51;
 }
+.btn-sm { --bs-btn-font-size: var(--fs-sm); }
 .btn-quiet {
   --bs-btn-bg: var(--surface-step); --bs-btn-border-color: var(--surface-step); --bs-btn-color: var(--ink);
   --bs-btn-hover-bg: #d6dfd9; --bs-btn-hover-border-color: #d6dfd9; --bs-btn-hover-color: var(--ink);
@@ -68,12 +76,13 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 
 /* Form fields keep their border (3:1 against white) */
 .form-label { font-weight: 600; margin-bottom: .3rem; }
+.form-control, .form-select { font-size: var(--fs-base); }
 .form-control { border-color: var(--field-line); padding: .6rem .75rem; background: var(--surface); }
 .form-control:focus { border-color: var(--chalk); box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
 .form-control.is-invalid { background-image: none; padding-right: .75rem; }
 .form-control.is-invalid:focus { box-shadow: 0 0 0 .2rem rgba(163, 38, 31, .25); }
-.invalid-feedback { font-size: .95rem; }
-.form-text { color: var(--ink-soft); font-size: .9rem; }
+.invalid-feedback { font-size: var(--fs-sm); }
+.form-text { color: var(--ink-soft); font-size: var(--fs-sm); }
 .form-text ul { padding-left: 1.1rem; margin: .25rem 0 0; }
 
 /* Messages: tone fields, no outlines */
@@ -84,7 +93,7 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 /* App bar */
 .appbar { background: var(--chalk); color: var(--chalk-ink); }
 .appbar .container { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; flex-wrap: wrap; }
-.wordmark { color: var(--chalk-ink); font-size: 1.4rem; font-weight: 600; text-decoration: none; }
+.wordmark { color: var(--chalk-ink); font-size: var(--fs-lg); font-weight: 600; text-decoration: none; }
 .wordmark:hover { color: #fff; }
 .appnav { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .appnav a {
@@ -129,7 +138,7 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 /* Tally: one strip of counts, not a row of cards */
 .tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 2px; background: var(--surface-step); border-radius: var(--radius); overflow: hidden; }
 .tally > div { padding: 1.25rem 1.5rem; background: var(--surface); }
-.tally-num { display: block; font-size: 2.25rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tally-num { display: block; font-size: var(--fs-xl); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tally-label { color: var(--ink-soft); }
 /* Phones show 2 columns: an odd last tile spans the row instead of leaving a grey hole */
 @media (max-width: 575.98px) { .tally > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
@@ -154,13 +163,13 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
   .table-stack td[data-label]::before { content: attr(data-label); color: var(--ink-soft); font-weight: 600; text-align: left; }
   .table-stack td.text-end { text-align: left !important; padding-top: .5rem; }
 }
-.role-tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius); background: var(--surface-step); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.role-tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius); background: var(--surface-step); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
 .role-tag.PLATFORM_ADMIN { background: var(--chalk); color: var(--chalk-ink); }
 .role-tag.DIVISION_ADMIN { background: #f3e3b8; color: #4d3a0c; }
 .form-select { border-color: var(--field-line); }
 
 /* Cases: tags reuse the role-tag shape; red only where action is late or severity is high. */
-.status-tag, .sev-tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius); background: var(--surface-step); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.status-tag, .sev-tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius); background: var(--surface-step); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
 .status-tag.PENDING_REVIEW, .status-tag.OPEN { background: #f3e3b8; color: #4d3a0c; }
 .status-tag.CLOSED { background: var(--ok-tint); color: var(--ok); }
 .status-tag.overdue, .sev-tag.HIGH { background: var(--danger-tint); color: var(--danger); }
@@ -168,7 +177,7 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 .case-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .case-grid .panel + .panel { margin-top: 1.5rem; }
 @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
-.report-text { white-space: normal; overflow-wrap: anywhere; font-size: 1.1rem; max-width: 70ch; }
+.report-text { white-space: normal; overflow-wrap: anywhere; font-size: var(--fs-md); max-width: 70ch; }
 .pick-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 
 /* Profile */
