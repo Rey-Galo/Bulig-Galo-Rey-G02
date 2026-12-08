@@ -138,6 +138,18 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 /* Tables */
 .table { --bs-table-bg: transparent; --bs-table-hover-bg: var(--paper); --bs-border-color: var(--surface-step); margin: 0; }
 .table th { font-weight: 600; color: var(--ink-soft); }
+/* Phones: each row becomes a block; td[data-label] shows its column name, so nothing scrolls off-screen. */
+@media (max-width: 575.98px) {
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { display: block; width: 100%; }
+  .table-stack tr { padding: .75rem 0; border-bottom: 1px solid var(--surface-step); }
+  .table-stack tr:last-child { border-bottom: 0; }
+  .table-stack > :not(caption) > * > * { border: 0; padding: .2rem 0; }
+  .table-stack td:first-child { font-weight: 600; }
+  .table-stack td[data-label] { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-align: right; }
+  .table-stack td[data-label]::before { content: attr(data-label); color: var(--ink-soft); font-weight: 600; text-align: left; }
+  .table-stack td.text-end { text-align: left !important; padding-top: .5rem; }
+}
 .role-tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius); background: var(--surface-step); font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .role-tag.PLATFORM_ADMIN { background: var(--chalk); color: var(--chalk-ink); }
 .role-tag.DIVISION_ADMIN { background: #f3e3b8; color: #4d3a0c; }
@@ -256,6 +268,7 @@ h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .75rem; }
 .intake-group legend { font-family: "Lexend", system-ui, sans-serif; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; margin-bottom: .6rem; }
 .intake-group > .form-text { margin: -.35rem 0 .6rem; }
 .legend-note { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 400; font-size: 1rem; color: var(--ink-soft); letter-spacing: 0; }
+.form-check-input { border-color: var(--field-line); }
 .form-check-input:checked { background-color: var(--chalk); border-color: var(--chalk); }
 .form-check-input:focus { border-color: var(--chalk); box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
 .pick-cards { display: grid; gap: .5rem; }

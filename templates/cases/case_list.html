@@ -14,19 +14,19 @@
     </form>
   </div>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table table-hover align-middle table-stack">
       <thead>
         <tr><th scope="col">Case</th><th scope="col">School</th><th scope="col">Status</th><th scope="col">Severity</th><th scope="col">Owner</th><th scope="col">Acknowledge by</th></tr>
       </thead>
       <tbody>
         {% for case in cases %}
           <tr>
-            <td><a href="{% url 'cases:case_detail' case.pk %}">{{ case.case_number }}</a><br><span class="text-body-secondary small">{{ case.opened_at|date:"M j, g:i A" }}</span></td>
-            <td>{{ case.report.school.name }}</td>
-            <td><span class="status-tag {{ case.status }}">{{ case.get_status_display }}</span></td>
-            <td>{% if case.confirmed_severity %}<span class="sev-tag {{ case.confirmed_severity }}">{{ case.get_confirmed_severity_display }}</span>{% else %}<span class="text-body-secondary">Not reviewed</span>{% endif %}</td>
-            <td>{{ case.owner_membership.account.display_name }}</td>
-            <td>
+            <td><a class="text-nowrap" href="{% url 'cases:case_detail' case.pk %}">{{ case.case_number }}</a><br><span class="text-body-secondary small">{{ case.opened_at|date:"M j, g:i A" }}</span></td>
+            <td data-label="School">{{ case.report.school.name }}</td>
+            <td data-label="Status"><span class="status-tag {{ case.status }}">{{ case.get_status_display }}</span></td>
+            <td data-label="Severity">{% if case.confirmed_severity %}<span class="sev-tag {{ case.confirmed_severity }}">{{ case.get_confirmed_severity_display }}</span>{% else %}<span class="text-body-secondary">Not reviewed</span>{% endif %}</td>
+            <td data-label="Owner">{{ case.owner_membership.account.display_name }}</td>
+            <td data-label="Acknowledge by">
               {% if case.status == 'OPEN' %}
                 {{ case.ack_due_at|date:"M j, g:i A" }}{% if case.ack_due_at < now %} <span class="status-tag overdue">Overdue</span>{% endif %}
               {% else %}<span class="text-body-secondary">—</span>{% endif %}

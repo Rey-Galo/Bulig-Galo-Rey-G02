@@ -15,7 +15,7 @@
   <h2 id="schools-title">How each school is responding</h2>
   {% if schools %}
   <div class="table-responsive">
-    <table class="table align-middle">
+    <table class="table align-middle table-stack">
       <thead>
         <tr><th scope="col">School</th><th scope="col">Unreviewed</th><th scope="col">Not acknowledged</th><th scope="col">Overdue</th><th scope="col">Being handled</th><th scope="col">Closed</th></tr>
       </thead>
@@ -23,11 +23,11 @@
         {% for s in schools %}
           <tr>
             <td>{{ s.name }} <span class="text-body-secondary">({{ s.school_code }})</span></td>
-            <td>{{ s.unreviewed }}</td>
-            <td>{{ s.unacknowledged }}</td>
-            <td>{% if s.overdue %}<span class="status-tag overdue">{{ s.overdue }}</span>{% else %}0{% endif %}</td>
-            <td>{{ s.active }}</td>
-            <td>{{ s.closed }}</td>
+            <td data-label="Unreviewed">{{ s.unreviewed }}</td>
+            <td data-label="Not acknowledged">{{ s.unacknowledged }}</td>
+            <td data-label="Overdue">{% if s.overdue %}<span class="status-tag overdue">{{ s.overdue }}</span>{% else %}0{% endif %}</td>
+            <td data-label="Being handled">{{ s.active }}</td>
+            <td data-label="Closed">{{ s.closed }}</td>
           </tr>
         {% endfor %}
       </tbody>
